@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel Fischman | AI Prompt Architect & Fitness Technology Expert</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0C0F14;
+            --bg-secondary: #141820;
+            --bg-card: #1A1F2B;
+            --bg-card-hover: #1F2535;
+            --accent: #C8A456;
+            --accent-dim: rgba(200, 164, 86, 0.15);
+            --accent-glow: rgba(200, 164, 86, 0.08);
+            --text-primary: #E8E4DD;
+            --text-secondary: #9A9690;
+            --text-muted: #5E5B56;
+            --border: rgba(200, 164, 86, 0.12);
+            --border-subtle: rgba(255, 255, 255, 0.04);
+            --green: #4ADE80;
+            --green-dim: rgba(74, 222, 128, 0.12);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+        /* --- NAV --- */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 1.25rem 2rem;
+            background: rgba(12, 15, 20, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+        }
+        nav .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: var(--accent); letter-spacing: 0.02em; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.3s ease; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- HERO --- */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 6rem; position: relative; }
+        .hero::before {
+            content: ''; position: absolute; top: -20%; right: -15%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-label {
+            display: inline-block; font-size: 0.72rem; font-weight: 600;
+            letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+            border: 1px solid var(--border); padding: 0.5rem 1.2rem;
+            border-radius: 2px; margin-bottom: 2.5rem; background: var(--accent-dim);
+        }
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            line-height: 1.1; font-weight: 400; margin-bottom: 1.5rem;
+        }
+        .hero h1 .accent { color: var(--accent); }
+        .hero-subtitle {
+            font-size: 1.15rem; color: var(--text-secondary);
+            max-width: 640px; line-height: 1.8; font-weight: 300; margin-bottom: 3rem;
+        }
+        .hero-stats { display: flex; gap: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+        .stat-number { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: var(--accent); display: block; line-height: 1.2; }
+        .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; margin-top: 0.3rem; }
+
+        /* --- SECTIONS --- */
+        section { padding: 7rem 0; }
+        .section-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+        .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 400; margin-bottom: 1.5rem; line-height: 1.2; }
+        .section-intro { color: var(--text-secondary); max-width: 640px; font-size: 1.02rem; line-height: 1.8; font-weight: 300; margin-bottom: 3.5rem; }
+
+        /* --- CASE STUDIES --- */
+        .case-study {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: 4px; padding: 3rem; margin-bottom: 2rem;
+            transition: all 0.4s ease; position: relative; overflow: hidden;
+        }
+        .case-study::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); opacity: 0; transition: opacity 0.4s ease; }
+        .case-study:hover { background: var(--bg-card-hover); border-color: var(--border); }
+        .case-study:hover::before { opacity: 1; }
+        .case-tag { display: inline-block; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); background: var(--accent-dim); padding: 0.35rem 0.9rem; border-radius: 2px; margin-bottom: 1.25rem; }
+        .case-tag.green { color: var(--green); background: var(--green-dim); }
+        .case-title { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 1rem; font-weight: 400; }
+        .case-description { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; margin-bottom: 2rem; font-weight: 300; }
+        .case-metrics { display: flex; gap: 2.5rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); }
+        .metric { min-width: 120px; }
+        .metric-value { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 500; color: var(--accent); }
+        .metric-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
+        .case-tech { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .tech-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-secondary); background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); padding: 0.3rem 0.7rem; border-radius: 2px; }
+
+        /* --- ARCHITECTURE DIAGRAM --- */
+        .arch-diagram {
+            background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle);
+            border-radius: 4px; padding: 2rem; margin: 2rem 0;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+            color: var(--text-secondary); line-height: 1.6; overflow-x: auto;
+        }
+        .arch-diagram .layer {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 0.75rem 1rem; margin-bottom: 0.5rem;
+            border: 1px solid var(--border-subtle); border-radius: 3px;
+            background: rgba(200, 164, 86, 0.03);
+        }
+        .arch-diagram .layer-label {
+            color: var(--accent); font-weight: 500; min-width: 110px;
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .arch-diagram .layer-items { color: var(--text-muted); font-size: 0.72rem; }
+        .arch-diagram .arrow { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin: 0.25rem 0; }
+
+        /* --- EXPERTISE --- */
+        .expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .expertise-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: 4px; padding: 2.25rem; transition: all 0.3s ease;
+        }
+        .expertise-card:hover { border-color: var(--border); background: var(--bg-card-hover); }
+        .expertise-icon { font-size: 1.6rem; margin-bottom: 1.25rem; display: block; }
+        .expertise-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.15rem; font-weight: 400; margin-bottom: 0.75rem; }
+        .expertise-card p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.75; font-weight: 300; }
+
+        /* --- APPROACH --- */
+        .approach-steps { display: grid; gap: 0; }
+        .approach-step { display: grid; grid-template-columns: 80px 1fr; gap: 2.5rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border-subtle); align-items: start; }
+        .approach-step:last-child { border-bottom: none; }
+        .step-number { font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--accent); opacity: 0.4; line-height: 1; }
+        .step-content h3 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; font-weight: 400; margin-bottom: 0.6rem; }
+        .step-content p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.75; font-weight: 300; }
+
+        /* --- IP SECTION --- */
+        .ip-banner {
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(200, 164, 86, 0.06) 100%);
+            border: 1px solid var(--border); border-radius: 4px; padding: 3.5rem; text-align: center; margin-top: 2rem;
+        }
+        .ip-banner .section-title { margin-bottom: 1rem; }
+        .ip-banner p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; max-width: 600px; margin: 0 auto; font-weight: 300; }
+        .patent-count { font-family: 'DM Serif Display', serif; font-size: 4rem; color: var(--accent); display: block; margin-bottom: 0.5rem; line-height: 1; }
+
+        /* --- CREDENTIALS --- */
+        .credentials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .credential-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: 4px; padding: 2rem; text-align: center;
+        }
+        .credential-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; font-weight: 400; margin-bottom: 0.5rem; }
+        .credential-card .detail { color: var(--text-secondary); font-size: 0.85rem; font-weight: 300; }
+        .credential-card .highlight { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 500; margin-bottom: 0.5rem; display: block; }
+
+        /* --- CTA --- */
+        .cta-section { text-align: center; padding: 8rem 0; }
+        .cta-section .section-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem; }
+        .cta-section p { color: var(--text-secondary); font-size: 1.05rem; max-width: 500px; margin: 0 auto 2.5rem; font-weight: 300; line-height: 1.8; }
+        .cta-button {
+            display: inline-block; padding: 1rem 2.5rem; background: var(--accent);
+            color: var(--bg-primary); text-decoration: none; font-size: 0.8rem;
+            font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+            border-radius: 2px; transition: all 0.3s ease;
+        }
+        .cta-button:hover { background: #D4B365; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200, 164, 86, 0.2); }
+        .cta-secondary { display: block; margin-top: 1.25rem; color: var(--text-muted); font-size: 0.82rem; }
+        .cta-secondary a { color: var(--accent); text-decoration: none; }
+
+        /* --- FOOTER --- */
+        footer { padding: 3rem 0; border-top: 1px solid var(--border-subtle); text-align: center; }
+        footer p { color: var(--text-muted); font-size: 0.78rem; letter-spacing: 0.05em; }
+
+        /* --- ANIMATIONS --- */
+        .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-stats { flex-direction: column; gap: 1.5rem; }
+            .case-study { padding: 2rem; }
+            .case-metrics { flex-direction: column; gap: 1.5rem; }
+            .approach-step { grid-template-columns: 50px 1fr; gap: 1.5rem; }
+            .nav-links { gap: 1.2rem; }
+            .nav-links a { font-size: 0.72rem; }
+            .ip-banner { padding: 2.5rem 1.5rem; }
+            .arch-diagram .layer { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+        }
+        @media (max-width: 480px) {
+            .nav-links { display: none; }
+            .container { padding: 0 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <div class="nav-logo">Daniel Fischman &mdash; AI &times; Fitness</div>
+        <div class="nav-links">
+            <a href="#work">Work</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#approach">Approach</a>
+            <a href="#credentials">Credentials</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content fade-in">
+            <span class="hero-label">AI Prompt Architect &bull; Fitness Technology</span>
+            <h1>
+                I architect <span class="accent">AI systems</span><br>
+                that understand human movement.
+            </h1>
+            <p class="hero-subtitle">
+                Founder of MetiFor LLC and creator of M.I.L.O. &mdash; a full-stack, patent-pending
+                AI platform that generates evidence-based, individualized 48-week fitness programs
+                using research-first LLM architecture. 14 major versions. 50+ database tables.
+                Five provisional patents. One person.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">5</span>
+                    <div class="stat-label">Provisional Patents</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">v14.5</span>
+                    <div class="stat-label">Current Platform</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">89%</span>
+                    <div class="stat-label">Client Retention</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">38%</span>
+                    <div class="stat-label">Revenue Growth</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">14+</span>
+                    <div class="stat-label">Years in Fitness</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="work">
+    <div class="container">
+        <div class="fade-in">
+            <div class="section-label">Selected Work</div>
+            <h2 class="section-title">Production AI &mdash; Not Theory</h2>
+            <p class="section-intro">
+                I don't just write prompts. I build and ship full-stack AI products &mdash;
+                designing every layer from database schema to prompt architecture to PWA
+                frontend. These projects are live, in production, and generating real output.
+            </p>
+        </div>
+
+        <!-- Case Study 1: M.I.L.O. -->
+        <div class="case-study fade-in">
+            <span class="case-tag">Flagship Platform</span>
+            <h3 class="case-title">M.I.L.O. &mdash; Movement Integrated Load Optimization</h3>
+            <p class="case-description">
+                Sole architect and developer of a full-stack AI fitness programming platform &mdash;
+                from database to deployment. M.I.L.O. generates individualized, research-backed
+                48-week macrocycle training programs using Claude's API with a research-first
+                methodology: the AI conducts 15&ndash;25 structured web searches per generation,
+                synthesizing current exercise science before producing any programming.
+            </p>
+            <p class="case-description">
+                The system features a multi-pipeline generation engine (new client, continuation,
+                partner, corrective, stretching, and quick-import pathways), modular builder
+                architecture, hybrid AI routing that escalates from Sonnet to Opus for complex cases,
+                and anti-template engineering that prevents generic output. Built with multi-tenant
+                architecture supporting organizations, clubs, trainers, and individual users &mdash;
+                with Stripe-powered subscriptions for both D2C and B2B models.
+            </p>
+
+            <!-- Architecture Diagram -->
+            <div class="arch-diagram">
+                <div class="layer">
+                    <span class="layer-label">Frontend</span>
+                    <span class="layer-items">PWA with offline workout tracking &bull; 312KB assessment form &bull; Service Worker caching</span>
+                </div>
+                <div class="arrow">&darr;</div>
+                <div class="layer">
+                    <span class="layer-label">API Layer</span>
+                    <span class="layer-items">Express.js &bull; JWT Auth &bull; RBAC (6 roles) &bull; Rate limiting &bull; Stripe webhooks</span>
+                </div>
+                <div class="arrow">&darr;</div>
+                <div class="layer">
+                    <span class="layer-label">Generation</span>
+                    <span class="layer-items">6 pipeline types &bull; Hybrid AI routing (Sonnet/Opus) &bull; 15&ndash;25 web searches &bull; Expert system</span>
+                </div>
+                <div class="arrow">&darr;</div>
+                <div class="layer">
+                    <span class="layer-label">Builders</span>
+                    <span class="layer-items">Training &bull; Nutrition &bull; Corrective &bull; CCF &bull; Partner &bull; Orchestrator</span>
+                </div>
+                <div class="arrow">&darr;</div>
+                <div class="layer">
+                    <span class="layer-label">Data Layer</span>
+                    <span class="layer-items">PostgreSQL (Prisma ORM) &bull; 50+ tables &bull; JSON storage &bull; 1,232-line schema</span>
+                </div>
+                <div class="arrow">&darr;</div>
+                <div class="layer">
+                    <span class="layer-label">External</span>
+                    <span class="layer-items">Claude API &bull; Stripe &bull; SendGrid &bull; Sentry &bull; Web Search</span>
+                </div>
+            </div>
+
+            <div class="case-tech">
+                <span class="tech-tag">Claude API (Sonnet/Opus)</span>
+                <span class="tech-tag">Node.js / Express</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">Prisma ORM</span>
+                <span class="tech-tag">PWA / Service Worker</span>
+                <span class="tech-tag">Stripe</span>
+                <span class="tech-tag">GitHub Actions CI/CD</span>
+                <span class="tech-tag">Railway</span>
+                <span class="tech-tag">Sentry</span>
+                <span class="tech-tag">Research-First Pipeline</span>
+                <span class="tech-tag">Anti-Template Engine</span>
+                <span class="tech-tag">Multi-Tenant RBAC</span>
+            </div>
+            <div class="case-metrics">
+                <div class="metric">
+                    <div class="metric-value">5</div>
+                    <div class="metric-label">Provisional Patents</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">v14.5</div>
+                    <div class="metric-label">Current Version</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">6</div>
+                    <div class="metric-label">Generation Pipelines</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">50+</div>
+                    <div class="metric-label">Database Tables</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">48-Week</div>
+                    <div class="metric-label">Macrocycle System</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">90+</div>
+                    <div class="metric-label">Assessment Fields</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Case Study 2: Prompt Architecture Deep Dive -->
+        <div class="case-study fade-in">
+            <span class="case-tag green">Prompt Engineering</span>
+            <h3 class="case-title">Multi-Pipeline Prompt Architecture</h3>
+            <p class="case-description">
+                Designed and iterated the complete prompt architecture powering M.I.L.O.'s six
+                generation pathways. Each pipeline has its own specialized prompt builder, validation
+                schema, and expert system &mdash; coordinated through a 61KB bridge orchestrator.
+                The system includes anti-template and anti-bias mechanisms, an expert diversity
+                system that prevents anchoring, and quality gates that validate every generated
+                program against evidence-based standards before delivery. Hybrid AI routing
+                automatically escalates complex cases (phase 6+, partner programs, enterprise
+                clients) from Claude Sonnet to Opus.
+            </p>
+            <div class="case-tech">
+                <span class="tech-tag">6 Prompt Builders</span>
+                <span class="tech-tag">Anti-Bias Engineering</span>
+                <span class="tech-tag">Expert Diversity System</span>
+                <span class="tech-tag">Quality Gates</span>
+                <span class="tech-tag">Hybrid Model Routing</span>
+                <span class="tech-tag">Schema Validation</span>
+                <span class="tech-tag">Web Search Integration</span>
+            </div>
+            <div class="case-metrics">
+                <div class="metric">
+                    <div class="metric-value">14</div>
+                    <div class="metric-label">Major Versions</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">119KB</div>
+                    <div class="metric-label">CCF Builder</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">81KB</div>
+                    <div class="metric-label">Training Builder</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">61KB</div>
+                    <div class="metric-label">Pipeline Bridge</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Case Study 3: Fitness Director Results -->
+        <div class="case-study fade-in">
+            <span class="case-tag">Domain Expertise</span>
+            <h3 class="case-title">Healthtrax &mdash; Fitness Director Operations</h3>
+            <p class="case-description">
+                The domain knowledge behind M.I.L.O.'s AI comes from active, daily practice.
+                As fitness director at Healthtrax, I manage multi-tier trainer teams, design
+                exercise protocols, oversee client programming, and analyze performance data.
+                This isn't theoretical exercise science &mdash; it's the operational reality
+                that lets me identify when an AI model suggests loaded spinal flexion for
+                disc pathology, recommends contraindicated exercises for special populations,
+                or defaults to generic programming that ignores individual assessment data.
+            </p>
+            <div class="case-tech">
+                <span class="tech-tag">Movement Assessment</span>
+                <span class="tech-tag">Corrective Exercise</span>
+                <span class="tech-tag">Biomechanics</span>
+                <span class="tech-tag">Evidence-Based Programming</span>
+                <span class="tech-tag">Multi-Site Operations</span>
+                <span class="tech-tag">Trainer Development</span>
+            </div>
+            <div class="case-metrics">
+                <div class="metric">
+                    <div class="metric-value">89%</div>
+                    <div class="metric-label">Client Retention</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">38%</div>
+                    <div class="metric-label">Revenue Growth</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">64%</div>
+                    <div class="metric-label">Client Base Growth</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">$40.6K</div>
+                    <div class="metric-label">Record Month</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Case Study 4: Supplement Intelligence -->
+        <div class="case-study fade-in">
+            <span class="case-tag green">AI + Domain Integration</span>
+            <h3 class="case-title">Intelligent Supplement Recommendation Engine</h3>
+            <p class="case-description">
+                Built a research-backed supplement recommendation system within M.I.L.O. that
+                analyzes client assessment data, training goals, and nutritional baselines to
+                generate prioritized supplement protocols with scientific justifications.
+                Integrated with DotFIT's product catalog for specific product matching. The
+                engine assigns priority levels (Critical, High, Moderate, Optional) and
+                generates per-recommendation research justifications &mdash; the same approach
+                that scaled a corporate nutrition program from 4 to 15 locations across 5 states
+                with 48% year-over-year revenue growth.
+            </p>
+            <div class="case-tech">
+                <span class="tech-tag">Recommendation Engine</span>
+                <span class="tech-tag">Justification Generator</span>
+                <span class="tech-tag">Knowledge Base</span>
+                <span class="tech-tag">DotFIT Integration</span>
+                <span class="tech-tag">Priority Classification</span>
+            </div>
+            <div class="case-metrics">
+                <div class="metric">
+                    <div class="metric-value">15</div>
+                    <div class="metric-label">Locations Scaled</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">48%</div>
+                    <div class="metric-label">YoY Revenue Growth</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">4-Tier</div>
+                    <div class="metric-label">Priority System</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="fade-in">
+            <div class="section-label">Expertise</div>
+            <h2 class="section-title">Where AI Meets Domain Knowledge</h2>
+            <p class="section-intro">
+                Effective AI systems require more than prompt engineering &mdash; they require
+                deep understanding of the domain the AI operates in, the architecture to
+                scale it, and the discipline to ship it. That intersection is where I work.
+            </p>
+        </div>
+
+        <div class="expertise-grid">
+            <div class="expertise-card fade-in">
+                <span class="expertise-icon">&loz;</span>
+                <h3>Prompt Architecture</h3>
+                <p>Multi-pipeline LLM systems with research-first methodology, hybrid model
+                   routing (Sonnet/Opus), context management, continuation workflows, and
+                   quality gates. Building systems &mdash; not individual prompts.</p>
+            </div>
+            <div class="expertise-card fade-in">
+                <span class="expertise-icon">&diams;</span>
+                <h3>Anti-Template Engineering</h3>
+                <p>Expert diversity systems, anti-anchoring validation (54KB dedicated module),
+                   and structural constraints that force individualized, evidence-grounded
+                   output over pattern-matching to common templates.</p>
+            </div>
+            <div class="expertise-card fade-in">
+                <span class="expertise-icon">&#9651;</span>
+                <h3>Exercise Science &amp; Biomechanics</h3>
+                <p>14+ years of active practice. MS in Applied Exercise Science (4.0 GPA).
+                   NSCA CSCS. Movement assessment, corrective exercise, periodization, and
+                   the domain depth to catch AI failures a generalist never would.</p>
+            </div>
+            <div class="expertise-card fade-in">
+                <span class="expertise-icon">&#9635;</span>
+                <h3>Full-Stack AI Product Development</h3>
+                <p>End-to-end: Node.js/Express backend, PostgreSQL with Prisma ORM, PWA
+                   frontend with offline support, Stripe payments, Sentry monitoring,
+                   CI/CD via GitHub Actions, Railway deployment.</p>
+            </div>
+            <div class="expertise-card fade-in">
+                <span class="expertise-icon">&#9674;</span>
+                <h3>Research-First Methodology</h3>
+                <p>Pioneered an approach where LLMs conduct 15&ndash;25 structured web searches
+                   for literature review and evidence synthesis before generating any output.
+                   Accuracy through process design, not just prompt wording.</p>
+            </div>
+            <div class="expertise-card fade-in">
+                <span class="expertise-icon">&#11041;</span>
+                <h3>AI Safety in Health Domains</h3>
+                <p>HIPAA compliance work, comprehensive safety guardrails for health content
+                   generation, contraindication detection, special population safeguards,
+                   and quality validation at every generation stage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+    <div class="container">
+        <div class="fade-in">
+            <div class="section-label">Approach</div>
+            <h2 class="section-title">How I Build AI Systems</h2>
+            <p class="section-intro">
+                A prompt is a line of text. A prompt system is an architecture with pipelines,
+                builders, validators, and quality gates. The difference determines whether
+                your AI produces generic content or expert-level output.
+            </p>
+        </div>
+
+        <div class="approach-steps">
+            <div class="approach-step fade-in">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h3>Domain Audit</h3>
+                    <p>Understanding the subject matter deeply enough to know when an LLM is wrong.
+                       In fitness, that means catching a model that suggests loaded spinal flexion
+                       for disc pathology or defaults to male-normative exercise selection. Domain
+                       expertise is the quality control layer no amount of engineering replaces.</p>
+                </div>
+            </div>
+            <div class="approach-step fade-in">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h3>Pipeline Architecture</h3>
+                    <p>Different inputs need different generation paths. M.I.L.O. uses six specialized
+                       pipelines &mdash; each with its own prompt builder, validation schema, and
+                       expert system &mdash; coordinated through a central bridge orchestrator.
+                       One-size-fits-all prompting doesn't scale.</p>
+                </div>
+            </div>
+            <div class="approach-step fade-in">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h3>Research-First Generation</h3>
+                    <p>The AI researches before it generates. Each program triggers 15&ndash;25
+                       structured web searches for exercise-specific research, methodology
+                       validation, injury considerations, and current science. Evidence
+                       gathering happens as a distinct phase, not an afterthought.</p>
+                </div>
+            </div>
+            <div class="approach-step fade-in">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h3>Anti-Bias &amp; Quality Gates</h3>
+                    <p>LLMs default to the most common patterns in their training data. I build
+                       expert diversity systems, anti-anchoring validation, and structural quality
+                       gates that force individualization. Every program is validated against
+                       evidence-based standards before it reaches a user.</p>
+                </div>
+            </div>
+            <div class="approach-step fade-in">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <h3>Ship, Measure, Iterate</h3>
+                    <p>M.I.L.O. is on version 14.5 because prompt architecture isn't a one-time
+                       design. It's a continuous process of testing against real-world outcomes,
+                       monitoring AI costs, tracking expert usage patterns, and refining based
+                       on what actually works for end users.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- IP & CREDENTIALS -->
+<section id="credentials" style="background: var(--bg-secondary); padding: 5rem 0;">
+    <div class="container">
+        <div class="ip-banner fade-in">
+            <span class="patent-count">5</span>
+            <h2 class="section-title">Provisional Patents Filed</h2>
+            <p>
+                Filed October 2025, covering novel approaches to AI fitness programming
+                methodology, anti-template architecture, client continuity systems,
+                evidence-grounded LLM output, and research-first generation pipelines.
+            </p>
+        </div>
+
+        <div class="credentials-grid fade-in">
+            <div class="credential-card">
+                <span class="highlight">MS, 4.0 GPA</span>
+                <h3>Applied Exercise Science</h3>
+                <div class="detail">Concordia University Chicago &bull; 2022</div>
+            </div>
+            <div class="credential-card">
+                <span class="highlight">NSCA CSCS</span>
+                <h3>Strength &amp; Conditioning</h3>
+                <div class="detail">Plus TSAC-F, NASM CPT, CES, PES, CNC</div>
+            </div>
+            <div class="credential-card">
+                <span class="highlight">BS, Management</span>
+                <h3>Entrepreneurship</h3>
+                <div class="detail">Clemson University &bull; 2010</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+    <div class="container fade-in">
+        <div class="section-label">Let's Work Together</div>
+        <h2 class="section-title">Need AI That Understands<br>Your Domain?</h2>
+        <p>
+            I help teams build prompt architectures and AI systems that produce
+            expert-level output in health, fitness, and wellness domains.
+        </p>
+        <a href="mailto:dkfischm@gmail.com" class="cta-button">Get in Touch</a>
+        <div class="cta-secondary">
+            dkfischm@gmail.com &bull; (203) 505-8784<br>
+            Available for AI training, prompt architecture, domain expert consulting, and red teaming.
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 MetiFor LLC &mdash; M.I.L.O.: AI-Powered Fitness Programming</p>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => { entry.target.classList.add('visible'); }, index * 80);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        nav.style.borderBottomColor = window.scrollY > 50 ? 'var(--border)' : 'var(--border-subtle)';
+    });
+</script>
+
+</body>
+</html>
